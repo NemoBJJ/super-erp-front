@@ -9,35 +9,42 @@ const sistemas = [
     descricao: 'produtos, vendas, estoque, histórico',
     icone: '📦',
     cor: '#17a2b8',
-    url: 'http://localhost:3001'
+    url: 'https://stq.neemindev.com'
   },
   {
     nome: 'Recursos Humanos',
     descricao: 'funcionários, folhas de pagamento, Notas, Impostos',
     icone: '👥',
     cor: '#28a745',
-    url: 'http://localhost:3002'
+    url: 'https://rh.neemindev.com'
   },
   {
     nome: 'Financeiro',
     descricao: 'Dashboards: Receitas, Despesas, relatórios',
     icone: '💰',
     cor: '#ffc107',
-    url: 'http://localhost:3003'
+    url: 'https://neminapifinanceiro.neemindev.com'
   },
   {
     nome: 'Serviços',
     descricao: 'agendamentos, gestão de serviços, métricas',
     icone: '📅',
     cor: '#8b5cf6',
-    url: 'http://localhost:3005'
+    url: 'https://servicos-api-frontend.netlify.app'
   },
   {
     nome: 'Nota Fiscal (NFSe)',
-    descricao: 'emissão, consulta, DANFSe, gestão fiscal',
+    descricao: 'emissão de notas de SERVIÇO, consulta, DANFSe',
     icone: '📄',
     cor: '#4f46e5',
-    url: 'http://localhost:3004'
+    url: 'https://nfse-api-front.netlify.app'
+  },
+  {
+    nome: 'Nota Fiscal (NFCe)',
+    descricao: 'emissão de notas de PRODUTO, DANFE, QR Code',
+    icone: '🧾',
+    cor: '#10b981',
+    url: 'https://nfce-api-front.netlify.app'
   },
   {
     nome: 'Agenda de Eventos',
