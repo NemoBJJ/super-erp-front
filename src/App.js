@@ -9,42 +9,42 @@ const sistemas = [
     descricao: 'produtos, vendas, estoque, histórico',
     icone: '📦',
     cor: '#17a2b8',
-    url: 'https://gestexestoque.netlify.app'  // ✅ URL CORRETA
+    url: 'https://estoque.neemindev.com'  // ✅ ATUALIZADO
   },
   {
     nome: 'Recursos Humanos',
     descricao: 'funcionários, folhas de pagamento, Notas, Impostos',
     icone: '👥',
     cor: '#28a745',
-    url: 'https://gestexpessoas.netlify.app'  // ✅ URL CORRETA
+    url: 'https://pessoal.neemindev.com'  // ✅ ATUALIZADO
   },
   {
     nome: 'Financeiro',
     descricao: 'Dashboards: Receitas, Despesas, relatórios',
     icone: '💰',
     cor: '#ffc107',
-    url: 'https://neemindev.com'  // ✅ URL CORRETA
+    url: 'https://financeiro.neemindev.com'  // ✅ ATUALIZADO
   },
   {
     nome: 'Serviços',
     descricao: 'agendamentos, gestão de serviços, métricas',
     icone: '📅',
     cor: '#8b5cf6',
-    url: 'https://gestexservicos.netlify.app'  // ✅ URL CORRETA
+    url: 'https://servicos.neemindev.com'  // ✅ ATUALIZADO
   },
   {
     nome: 'Nota Fiscal (NFSe)',
     descricao: 'emissão de notas de SERVIÇO, consulta, DANFSe',
     icone: '📄',
     cor: '#4f46e5',
-    url: 'https://notafiscalservicogestex.netlify.app'  // ✅ URL CORRETA
+    url: 'https://notaservico.neemindev.com'  // ✅ ATUALIZADO
   },
   {
     nome: 'Nota Fiscal (NFCe)',
     descricao: 'emissão de notas de PRODUTO, DANFE, QR Code',
     icone: '🧾',
     cor: '#10b981',
-    url: 'https://notafiscalprodutogestex.netlify.app'  // ✅ URL CORRETA
+    url: 'https://notaproduto.neemindev.com'  // ✅ ATUALIZADO
   }
 ];
 
