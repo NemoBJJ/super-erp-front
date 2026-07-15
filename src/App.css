@@ -9,13 +9,30 @@ body {
   background: #07111f;
 }
 
+button {
+  font-family: inherit;
+}
+
 .dashboard-container {
   min-height: 100vh;
   padding: 56px 24px;
   background:
-    radial-gradient(circle at top left, rgba(79, 70, 229, 0.32), transparent 34%),
-    radial-gradient(circle at bottom right, rgba(23, 162, 184, 0.24), transparent 30%),
-    linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+    radial-gradient(
+      circle at top left,
+      rgba(79, 70, 229, 0.32),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(23, 162, 184, 0.24),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #07111f 0%,
+      #0f172a 45%,
+      #111827 100%
+    );
   color: #f8fafc;
   display: flex;
   flex-direction: column;
@@ -57,13 +74,82 @@ body {
 }
 
 .dashboard-subtitle {
-  margin: 24px auto 56px;
+  margin: 24px auto 30px;
   max-width: 760px;
   text-align: center;
   color: #cbd5e1;
   font-size: 1.12rem;
   line-height: 1.6;
 }
+
+/* BOTÃO DE INSTALAÇÃO DO PWA */
+
+.btn-instalar-pwa {
+  width: min(100%, 360px);
+  min-height: 72px;
+  margin: 0 auto 46px;
+  padding: 14px 22px;
+  border: 1px solid rgba(129, 140, 248, 0.65);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(79, 70, 229, 0.95),
+      rgba(37, 99, 235, 0.9)
+    );
+  color: #ffffff;
+  box-shadow:
+    0 18px 45px rgba(37, 99, 235, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.btn-instalar-pwa:hover {
+  transform: translateY(-3px);
+  border-color: rgba(196, 181, 253, 0.95);
+  box-shadow:
+    0 24px 58px rgba(37, 99, 235, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-instalar-pwa:active {
+  transform: translateY(0);
+}
+
+.btn-instalar-icone {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.btn-instalar-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.btn-instalar-texto strong {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.btn-instalar-texto small {
+  margin-top: 3px;
+  color: #dbeafe;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* CARDS */
 
 .cards-grid {
   width: 100%;
@@ -89,7 +175,10 @@ body {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .card::before {
@@ -117,6 +206,14 @@ body {
 }
 
 .card:nth-child(5)::before {
+  background: linear-gradient(135deg, #4f46e5, transparent 55%);
+}
+
+.card:nth-child(6)::before {
+  background: linear-gradient(135deg, #10b981, transparent 55%);
+}
+
+.card:nth-child(7)::before {
   background: linear-gradient(135deg, #94a3b8, transparent 55%);
 }
 
@@ -182,7 +279,13 @@ body {
   }
 
   .dashboard-subtitle {
-    margin-bottom: 38px;
+    margin-bottom: 24px;
+  }
+
+  .btn-instalar-pwa {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 36px;
   }
 
   .cards-grid {
