@@ -3,46 +3,56 @@ import './App.css';
 import logo from './assets/logo.png';
 import AgendaPrincipal from './components/AgendaPrincipal';
 
+import {
+  Package,
+  Users,
+  Wallet,
+  CalendarClock,
+  FileText,
+  Receipt,
+  CalendarRange
+} from 'lucide-react';
+
 const sistemas = [
   {
     nome: 'Estoque',
     descricao: 'produtos, vendas, estoque, histórico',
-    icone: '📦',
+    icone: Package,
     cor: '#17a2b8',
     url: 'https://estoque.neemindev.com'
   },
   {
     nome: 'Recursos Humanos',
     descricao: 'funcionários, folhas de pagamento, Notas, Impostos',
-    icone: '👥',
+    icone: Users,
     cor: '#28a745',
     url: 'https://pessoal.neemindev.com'
   },
   {
     nome: 'Financeiro',
     descricao: 'Dashboards: Receitas, Despesas, relatórios',
-    icone: '💰',
+    icone: Wallet,
     cor: '#ffc107',
     url: 'https://financeiro.neemindev.com'
   },
   {
     nome: 'Serviços',
     descricao: 'agendamentos, gestão de serviços, métricas',
-    icone: '📅',
+    icone: CalendarClock,
     cor: '#8b5cf6',
     url: 'https://servicos.neemindev.com'
   },
   {
     nome: 'Nota Fiscal (NFSe)',
     descricao: 'emissão de notas de SERVIÇO, consulta, DANFSe',
-    icone: '📄',
+    icone: FileText,
     cor: '#4f46e5',
     url: 'https://notaservico.neemindev.com'
   },
   {
     nome: 'Nota Fiscal (NFCe)',
     descricao: 'emissão de notas de PRODUTO, DANFE, QR Code',
-    icone: '🧾',
+    icone: Receipt,
     cor: '#10b981',
     url: 'https://notaproduto.neemindev.com'
   }
@@ -190,7 +200,7 @@ function App() {
             onClick={() => abrirJanela(sistema.url)}
           >
             <div className="card-icon">
-              {sistema.icone}
+              <sistema.icone size={46} strokeWidth={2} />
             </div>
 
             <h2>{sistema.nome}</h2>
@@ -215,7 +225,9 @@ function App() {
           }}
           onClick={() => setPaginaAtual('agenda')}
         >
-          <div className="card-icon">📅</div>
+          <div className="card-icon">
+            <CalendarRange size={46} strokeWidth={2} />
+          </div>
 
           <h2>Agenda de Eventos</h2>
 
