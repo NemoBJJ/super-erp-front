@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
+
 import logo from './assets/logo.png';
 import AgendaPrincipal from './components/AgendaPrincipal';
+import Login from './Login';
+
+import {
+  buscarUsuarioAtual,
+  logout
+} from './services/authService';
 
 import {
   Package,
@@ -63,6 +70,24 @@ function App() {
   const [eventoInstalacao, setEventoInstalacao] = useState(null);
   const [pwaInstalado, setPwaInstalado] = useState(false);
 
+  const [usuario, setUsuario] = useState(null);
+  const [verificandoSessao, setVerificandoSessao] = useState(true);
+
+  useEffect(() => {
+    const verificarSessao = async () => {
+      try {
+        const usuarioAtual = await buscarUsuarioAtual();
+        setUsuario(usuarioAtual);
+      } catch (error) {
+        setUsuario(null);
+      } finally {
+        setVerificandoSessao(false);
+      }
+    };
+
+    verificarSessao();
+  }, []);
+
   useEffect(() => {
     const verificarSeEstaInstalado = () => {
       const executandoComoApp =
@@ -104,7 +129,10 @@ function App() {
     );
 
     if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', verificarMudancaDeModo);
+      mediaQuery.addEventListener(
+        'change',
+        verificarMudancaDeModo
+      );
     }
 
     return () => {
@@ -128,7 +156,11 @@ function App() {
   }, []);
 
   const abrirJanela = (url) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(
+      url,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   const instalarGesteX = async () => {
@@ -147,9 +179,36 @@ function App() {
 
       setEventoInstalacao(null);
     } catch (error) {
-      console.error('Não foi possível iniciar a instalação:', error);
+      console.error(
+        'Não foi possível iniciar a instalação:',
+        error
+      );
     }
   };
+
+  const sair = async () => {
+    try {
+      await logout();
+    } finally {
+      setUsuario(null);
+      setPaginaAtual('home');
+    }
+  };
+
+  if (verificandoSessao) {
+    return null;
+  }
+
+  if (!usuario) {
+    return (
+      <Login
+        onLogin={(usuarioLogado) => {
+          setUsuario(usuarioLogado);
+          setPaginaAtual('home');
+        }}
+      />
+    );
+  }
 
   if (paginaAtual === 'agenda') {
     return (
@@ -167,7 +226,9 @@ function App() {
         className="logo-topo"
       />
 
-      <h1 className="dashboard-title">GesteX</h1>
+      <h1 className="dashboard-title">
+        GesteX
+      </h1>
 
       <p className="dashboard-subtitle">
         Sistema Integrado de Gestão Empresarial
@@ -179,43 +240,63 @@ function App() {
           className="btn-instalar-pwa"
           onClick={instalarGesteX}
         >
-          <span className="btn-instalar-icone">📲</span>
+          <span className="btn-instalar-icone">
+            📲
+          </span>
 
           <span className="btn-instalar-texto">
-            <strong>Instalar GesteX</strong>
-            <small>Adicionar à tela inicial</small>
+            <strong>
+              Instalar GesteX
+            </strong>
+
+            <small>
+              Adicionar à tela inicial
+            </small>
           </span>
         </button>
       )}
 
       <div className="cards-grid">
-        {sistemas.map((sistema) => (
-          <div
-            key={sistema.nome}
-            className="card"
-            style={{
-              borderTopColor: sistema.cor,
-              cursor: 'pointer'
-            }}
-            onClick={() => abrirJanela(sistema.url)}
-          >
-            <div className="card-icon">
-              <sistema.icone size={46} strokeWidth={2} />
-            </div>
+        {sistemas.map((sistema) => {
+          const Icone = sistema.icone;
 
-            <h2>{sistema.nome}</h2>
-
-            <p>{sistema.descricao}</p>
-
-            <button
-              type="button"
-              className="btn-acessar"
-              style={{ backgroundColor: sistema.cor }}
+          return (
+            <div
+              key={sistema.nome}
+              className="card"
+              style={{
+                borderTopColor: sistema.cor,
+                cursor: 'pointer'
+              }}
+              onClick={() => abrirJanela(sistema.url)}
             >
-              Acessar →
-            </button>
-          </div>
-        ))}
+              <div className="card-icon">
+                <Icone
+                  size={46}
+                  strokeWidth={2}
+                />
+              </div>
+
+              <h2>
+                {sistema.nome}
+              </h2>
+
+              <p>
+                {sistema.descricao}
+              </p>
+
+              <button
+                type="button"
+                className="btn-acessar"
+                style={{
+                  backgroundColor: sistema.cor
+                }}
+              >
+                Acessar →
+              </button>
+            </div>
+          );
+        })}
 
         <div
           className="card"
@@ -226,22 +307,46 @@ function App() {
           onClick={() => setPaginaAtual('agenda')}
         >
           <div className="card-icon">
-            <CalendarRange size={46} strokeWidth={2} />
+            <CalendarRange
+              size={46}
+              strokeWidth={2}
+            />
           </div>
 
-          <h2>Agenda de Eventos</h2>
+          <h2>
+            Agenda de Eventos
+          </h2>
 
-          <p>calendário, eventos, lembretes</p>
+          <p>
+            calendário, eventos, lembretes
+          </p>
 
           <button
             type="button"
             className="btn-acessar"
-            style={{ backgroundColor: '#6c757d' }}
+            style={{
+              backgroundColor: '#6c757d'
+            }}
           >
             Acessar →
           </button>
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={sair}
+        style={{
+          marginTop: '36px',
+          background: 'transparent',
+          border: 'none',
+          color: '#94a3b8',
+          cursor: 'pointer',
+          fontSize: '0.9rem'
+        }}
+      >
+        Sair
+      </button>
     </div>
   );
 }
