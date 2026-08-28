@@ -2,11 +2,18 @@ import React, { useState } from 'react';
 import './Login.css';
 
 import logo from './assets/logo.png';
-import { login } from './services/authService';
+import { login, cadastrar } from './services/authService';
 
 function Login({ onLogin }) {
+  const [modo, setModo] = useState('login');
+
+  const [nome, setNome] = useState('');
+  const [nomeEmpresa, setNomeEmpresa] = useState('');
+  const [telefone, setTelefone] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [confirmarSenha, setConfirmarSenha] = useState('');
+
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
 
@@ -18,7 +25,6 @@ function Login({ onLogin }) {
 
     try {
       const usuario = await login(email, senha);
-
       onLogin(usuario);
     } catch (error) {
       setErro('Email ou senha inválidos');
@@ -27,11 +33,50 @@ function Login({ onLogin }) {
     }
   };
 
+  const criarConta = async (event) => {
+    event.preventDefault();
+
+    setErro('');
+
+    if (senha !== confirmarSenha) {
+      setErro('As senhas não coincidem');
+      return;
+    }
+
+    setCarregando(true);
+
+    try {
+      const usuario = await cadastrar({
+        nome,
+        nomeEmpresa,
+        telefone,
+        email,
+        senha
+      });
+
+      onLogin(usuario);
+    } catch (error) {
+      setErro(error.message || 'Não foi possível criar a conta');
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  const alternarModo = () => {
+    setErro('');
+
+    if (modo === 'login') {
+      setModo('cadastro');
+    } else {
+      setModo('login');
+    }
+  };
+
   return (
     <div className="login-container">
       <form
         className="login-card"
-        onSubmit={entrar}
+        onSubmit={modo === 'login' ? entrar : criarConta}
         autoComplete="on"
       >
         <img
@@ -40,13 +85,45 @@ function Login({ onLogin }) {
           className="login-logo"
         />
 
-        <h1>
-          GesteX
-        </h1>
+        <h1>GesteX</h1>
 
         <p>
-          Sistema Integrado de Gestão Empresarial
+          {modo === 'login'
+            ? 'Sistema Integrado de Gestão Empresarial'
+            : 'Crie sua conta para testar o GesteX'}
         </p>
+
+        {modo === 'cadastro' && (
+          <>
+            <input
+              type="text"
+              name="nome"
+              placeholder="Seu nome"
+              value={nome}
+              onChange={(event) => setNome(event.target.value)}
+              required
+            />
+
+            <input
+              type="text"
+              name="nomeEmpresa"
+              placeholder="Nome da empresa ou negócio"
+              value={nomeEmpresa}
+              onChange={(event) => setNomeEmpresa(event.target.value)}
+              required
+            />
+
+            <input
+              type="tel"
+              name="telefone"
+              autoComplete="tel"
+              placeholder="WhatsApp / telefone"
+              value={telefone}
+              onChange={(event) => setTelefone(event.target.value)}
+              required
+            />
+          </>
+        )}
 
         <input
           type="email"
@@ -61,12 +138,30 @@ function Login({ onLogin }) {
         <input
           type="password"
           name="password"
-          autoComplete="current-password"
+          autoComplete={
+            modo === 'login'
+              ? 'current-password'
+              : 'new-password'
+          }
           placeholder="Senha"
           value={senha}
           onChange={(event) => setSenha(event.target.value)}
           required
         />
+
+        {modo === 'cadastro' && (
+          <input
+            type="password"
+            name="confirmarSenha"
+            autoComplete="new-password"
+            placeholder="Confirmar senha"
+            value={confirmarSenha}
+            onChange={(event) =>
+              setConfirmarSenha(event.target.value)
+            }
+            required
+          />
+        )}
 
         {erro && (
           <div className="login-erro">
@@ -79,8 +174,20 @@ function Login({ onLogin }) {
           disabled={carregando}
         >
           {carregando
-            ? 'Entrando...'
-            : 'Entrar'}
+            ? 'Aguarde...'
+            : modo === 'login'
+              ? 'Entrar'
+              : 'Criar conta'}
+        </button>
+
+        <button
+          type="button"
+          className="login-link-button"
+          onClick={alternarModo}
+        >
+          {modo === 'login'
+            ? 'Não possui uma conta? Criar conta'
+            : 'Já possui uma conta? Entrar'}
         </button>
       </form>
     </div>
