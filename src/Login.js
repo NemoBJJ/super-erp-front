@@ -17,6 +17,27 @@ function Login({ onLogin }) {
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
 
+  const redirecionarDepoisDoLogin = (usuario) => {
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get('redirect');
+
+    const destinos = {
+      estoque: 'https://estoque.neemindev.com',
+      financeiro: 'https://financeiro.neemindev.com',
+      pessoal: 'https://pessoal.neemindev.com',
+      servicos: 'https://servicos.neemindev.com',
+      notaservico: 'https://notaservico.neemindev.com',
+      notaproduto: 'https://notaproduto.neemindev.com'
+    };
+
+    if (redirect && destinos[redirect]) {
+      window.location.href = destinos[redirect];
+      return;
+    }
+
+    onLogin(usuario);
+  };
+
   const entrar = async (event) => {
     event.preventDefault();
 
@@ -25,7 +46,7 @@ function Login({ onLogin }) {
 
     try {
       const usuario = await login(email, senha);
-      onLogin(usuario);
+      redirecionarDepoisDoLogin(usuario);
     } catch (error) {
       setErro('Email ou senha inválidos');
     } finally {
@@ -54,7 +75,7 @@ function Login({ onLogin }) {
         senha
       });
 
-      onLogin(usuario);
+      redirecionarDepoisDoLogin(usuario);
     } catch (error) {
       setErro(error.message || 'Não foi possível criar a conta');
     } finally {
