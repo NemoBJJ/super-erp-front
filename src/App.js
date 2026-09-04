@@ -1,24 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
-
 import logo from './assets/logo.png';
 import AgendaPrincipal from './components/AgendaPrincipal';
 import Login from './Login';
-
-import {
-  buscarUsuarioAtual,
-  logout
-} from './services/authService';
-
-import {
-  Package,
-  Users,
-  Wallet,
-  CalendarClock,
-  FileText,
-  Receipt,
-  CalendarRange
-} from 'lucide-react';
+import Tutoriais from './components/Tutoriais';
+import { buscarUsuarioAtual, logout } from './services/authService';
+import { Package, Users, Wallet, CalendarClock, FileText, Receipt, CalendarRange } from 'lucide-react';
 
 const sistemas = [
   {
@@ -69,7 +56,6 @@ function App() {
   const [paginaAtual, setPaginaAtual] = useState('home');
   const [eventoInstalacao, setEventoInstalacao] = useState(null);
   const [pwaInstalado, setPwaInstalado] = useState(false);
-
   const [usuario, setUsuario] = useState(null);
   const [verificandoSessao, setVerificandoSessao] = useState(true);
 
@@ -84,16 +70,12 @@ function App() {
         setVerificandoSessao(false);
       }
     };
-
     verificarSessao();
   }, []);
 
   useEffect(() => {
     const verificarSeEstaInstalado = () => {
-      const executandoComoApp =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
-
+      const executandoComoApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       setPwaInstalado(executandoComoApp);
     };
 
@@ -110,7 +92,6 @@ function App() {
     };
 
     const mediaQuery = window.matchMedia('(display-mode: standalone)');
-
     const verificarMudancaDeModo = (event) => {
       if (event.matches) {
         setPwaInstalado(true);
@@ -118,71 +99,39 @@ function App() {
       }
     };
 
-    window.addEventListener(
-      'beforeinstallprompt',
-      capturarEventoInstalacao
-    );
-
-    window.addEventListener(
-      'appinstalled',
-      confirmarInstalacao
-    );
+    window.addEventListener('beforeinstallprompt', capturarEventoInstalacao);
+    window.addEventListener('appinstalled', confirmarInstalacao);
 
     if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener(
-        'change',
-        verificarMudancaDeModo
-      );
+      mediaQuery.addEventListener('change', verificarMudancaDeModo);
     }
 
     return () => {
-      window.removeEventListener(
-        'beforeinstallprompt',
-        capturarEventoInstalacao
-      );
-
-      window.removeEventListener(
-        'appinstalled',
-        confirmarInstalacao
-      );
-
+      window.removeEventListener('beforeinstallprompt', capturarEventoInstalacao);
+      window.removeEventListener('appinstalled', confirmarInstalacao);
       if (mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener(
-          'change',
-          verificarMudancaDeModo
-        );
+        mediaQuery.removeEventListener('change', verificarMudancaDeModo);
       }
     };
   }, []);
 
   const abrirJanela = (url) => {
-    window.open(
-      url,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const instalarGesteX = async () => {
     if (!eventoInstalacao) {
       return;
     }
-
     try {
       await eventoInstalacao.prompt();
-
       const escolha = await eventoInstalacao.userChoice;
-
       if (escolha.outcome === 'accepted') {
         setPwaInstalado(true);
       }
-
       setEventoInstalacao(null);
     } catch (error) {
-      console.error(
-        'Não foi possível iniciar a instalação:',
-        error
-      );
+      console.error('Não foi possível iniciar a instalação:', error);
     }
   };
 
@@ -201,57 +150,37 @@ function App() {
 
   if (!usuario) {
     return (
-      <Login
-        onLogin={(usuarioLogado) => {
-          setUsuario(usuarioLogado);
-          setPaginaAtual('home');
-        }}
-      />
+      <Login onLogin={(usuarioLogado) => {
+        setUsuario(usuarioLogado);
+        setPaginaAtual('home');
+      }} />
     );
   }
 
   if (paginaAtual === 'agenda') {
     return (
-      <AgendaPrincipal
-        onVoltar={() => setPaginaAtual('home')}
-      />
+      <AgendaPrincipal onVoltar={() => setPaginaAtual('home')} />
+    );
+  }
+
+  if (paginaAtual === 'tutoriais') {
+    return (
+      <Tutoriais onVoltar={() => setPaginaAtual('home')} />
     );
   }
 
   return (
     <div className="dashboard-container">
-      <img
-        src={logo}
-        alt="Logo GesteX"
-        className="logo-topo"
-      />
-
-      <h1 className="dashboard-title">
-        GesteX
-      </h1>
-
-      <p className="dashboard-subtitle">
-        Sistema Integrado de Gestão Empresarial
-      </p>
+      <img src={logo} alt="Logo GesteX" className="logo-topo" />
+      <h1 className="dashboard-title">GesteX</h1>
+      <p className="dashboard-subtitle">Sistema Integrado de Gestão Empresarial</p>
 
       {!pwaInstalado && eventoInstalacao && (
-        <button
-          type="button"
-          className="btn-instalar-pwa"
-          onClick={instalarGesteX}
-        >
-          <span className="btn-instalar-icone">
-            📲
-          </span>
-
+        <button type="button" className="btn-instalar-pwa" onClick={instalarGesteX}>
+          <span className="btn-instalar-icone">📲</span>
           <span className="btn-instalar-texto">
-            <strong>
-              Instalar GesteX
-            </strong>
-
-            <small>
-              Adicionar à tela inicial
-            </small>
+            <strong>Instalar GesteX</strong>
+            <small>Adicionar à tela inicial</small>
           </span>
         </button>
       )}
@@ -259,75 +188,53 @@ function App() {
       <div className="cards-grid">
         {sistemas.map((sistema) => {
           const Icone = sistema.icone;
-
           return (
             <div
               key={sistema.nome}
               className="card"
-              style={{
-                borderTopColor: sistema.cor,
-                cursor: 'pointer'
-              }}
+              style={{ borderTopColor: sistema.cor, cursor: 'pointer' }}
               onClick={() => abrirJanela(sistema.url)}
             >
               <div className="card-icon">
-                <Icone
-                  size={46}
-                  strokeWidth={2}
-                />
+                <Icone size={46} strokeWidth={2} />
               </div>
-
-              <h2>
-                {sistema.nome}
-              </h2>
-
-              <p>
-                {sistema.descricao}
-              </p>
-
-              <button
-                type="button"
-                className="btn-acessar"
-                style={{
-                  backgroundColor: sistema.cor
-                }}
-              >
+              <h2>{sistema.nome}</h2>
+              <p>{sistema.descricao}</p>
+              <button type="button" className="btn-acessar" style={{ backgroundColor: sistema.cor }}>
                 Acessar →
               </button>
             </div>
           );
         })}
 
+        {/* CARD AGENDA DE EVENTOS */}
         <div
           className="card"
-          style={{
-            borderTopColor: '#6c757d',
-            cursor: 'pointer'
-          }}
+          style={{ borderTopColor: '#6c757d', cursor: 'pointer' }}
           onClick={() => setPaginaAtual('agenda')}
         >
           <div className="card-icon">
-            <CalendarRange
-              size={46}
-              strokeWidth={2}
-            />
+            <CalendarRange size={46} strokeWidth={2} />
           </div>
+          <h2>Agenda de Eventos</h2>
+          <p>calendário, eventos, lembretes</p>
+          <button type="button" className="btn-acessar" style={{ backgroundColor: '#6c757d' }}>
+            Acessar →
+          </button>
+        </div>
 
-          <h2>
-            Agenda de Eventos
-          </h2>
-
-          <p>
-            calendário, eventos, lembretes
-          </p>
-
-          <button
-            type="button"
-            className="btn-acessar"
-            style={{
-              backgroundColor: '#6c757d'
-            }}
-          >
+        {/* CARD TUTORIAIS */}
+        <div
+          className="card"
+          style={{ borderTopColor: '#f472b6', cursor: 'pointer' }}
+          onClick={() => setPaginaAtual('tutoriais')}
+        >
+          <div className="card-icon" style={{ fontSize: '46px' }}>
+            🎬
+          </div>
+          <h2>Tutoriais</h2>
+          <p>vídeos passo a passo de todas as funcionalidades</p>
+          <button type="button" className="btn-acessar" style={{ backgroundColor: '#f472b6' }}>
             Acessar →
           </button>
         </div>

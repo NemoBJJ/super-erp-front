@@ -9,42 +9,42 @@ const sistemas = [
     descricao: 'produtos, vendas, estoque, histórico',
     icone: '📦',
     cor: '#17a2b8',
-    url: 'https://estoque.neemindev.com'  // ✅ ATUALIZADO
+    url: 'https://estoque.neemindev.com'
   },
   {
     nome: 'Recursos Humanos',
     descricao: 'funcionários, folhas de pagamento, Notas, Impostos',
     icone: '👥',
     cor: '#28a745',
-    url: 'https://pessoal.neemindev.com'  // ✅ ATUALIZADO
+    url: 'https://pessoal.neemindev.com'
   },
   {
     nome: 'Financeiro',
     descricao: 'Dashboards: Receitas, Despesas, relatórios',
     icone: '💰',
     cor: '#ffc107',
-    url: 'https://financeiro.neemindev.com'  // ✅ ATUALIZADO
+    url: 'https://financeiro.neemindev.com'
   },
   {
     nome: 'Serviços',
     descricao: 'agendamentos, gestão de serviços, métricas',
     icone: '📅',
     cor: '#8b5cf6',
-    url: 'https://servicos.neemindev.com'  // ✅ ATUALIZADO
+    url: 'https://servicos.neemindev.com'
   },
   {
     nome: 'Nota Fiscal (NFSe)',
     descricao: 'emissão de notas de SERVIÇO, consulta, DANFSe',
     icone: '📄',
     cor: '#4f46e5',
-    url: 'https://notaservico.neemindev.com'  // ✅ ATUALIZADO
+    url: 'https://notaservico.neemindev.com'
   },
   {
     nome: 'Nota Fiscal (NFCe)',
     descricao: 'emissão de notas de PRODUTO, DANFE, QR Code',
     icone: '🧾',
     cor: '#10b981',
-    url: 'https://notaproduto.neemindev.com'  // ✅ ATUALIZADO
+    url: 'https://notaproduto.neemindev.com'
   },
   {
     nome: 'Agenda de Eventos',
@@ -52,6 +52,13 @@ const sistemas = [
     icone: '📅',
     cor: '#6c757d',
     url: '/agenda'
+  },
+  {
+    nome: 'Tutoriais',
+    descricao: 'vídeos passo a passo de todas as funcionalidades',
+    icone: '🎬',
+    cor: '#f472b6',
+    url: '/tutoriais'
   }
 ];
 
@@ -71,6 +78,7 @@ const Menu = () => {
       <img src={logo} alt="Logo GesteX" className="logo-topo" />
       <h1 className="dashboard-title">GesteX</h1>
       <p className="dashboard-subtitle">Sistema Integrado de Gestão Empresarial</p>
+
       <div className="cards-grid">
         {sistemas.map((sistema) => (
           <div

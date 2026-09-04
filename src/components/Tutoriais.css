@@ -1,0 +1,135 @@
+.tutoriais-container {
+  min-height: 100vh;
+  padding: 56px 24px;
+  background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.32), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(23, 162, 184, 0.24), transparent 30%),
+    linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-voltar {
+  align-self: flex-start;
+  max-width: 140px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 30px;
+}
+
+.btn-voltar:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(196, 181, 253, 0.6);
+  color: #ffffff;
+}
+
+.tutoriais-title {
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #c4b5fd, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tutoriais-subtitle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.tutoriais-grid {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.tutorial-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 20px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tutorial-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(196, 181, 253, 0.7);
+  box-shadow: 0 28px 70px rgba(79, 70, 229, 0.3);
+}
+
+.tutorial-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  position: relative;
+}
+
+.play-icon {
+  font-size: 3.6rem;
+  color: #818cf8;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+  text-shadow: 0 0 40px rgba(129, 140, 248, 0.4);
+}
+
+.tutorial-card:hover .play-icon {
+  opacity: 1;
+  transform: scale(1.08);
+  text-shadow: 0 0 60px rgba(129, 140, 248, 0.6);
+}
+
+.tutorial-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .tutoriais-container {
+    padding: 32px 16px;
+  }
+
+  .tutoriais-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-voltar {
+    align-self: center;
+    width: 100%;
+    max-width: 200px;
+    text-align: center;
+  }
+
+  .tutorial-card {
+    padding: 20px;
+  }
+}
