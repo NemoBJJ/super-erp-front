@@ -14,6 +14,7 @@ button {
 }
 
 .dashboard-container {
+  position: relative;
   min-height: 100vh;
   padding: 56px 24px;
   background:
@@ -159,16 +160,19 @@ button {
   gap: 28px;
 }
 
+.card, .card-marca {
+  border-radius: 26px;
+  backdrop-filter: blur(14px);
+}
+
 .card {
   min-height: 260px;
   padding: 34px;
-  border-radius: 26px;
   text-decoration: none;
   color: #f8fafc;
   background: rgba(15, 23, 42, 0.82);
   border: 1px solid rgba(148, 163, 184, 0.22);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(14px);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -297,3 +301,44 @@ button {
     padding: 28px;
   }
 }
+
+/* A identidade fica restrita ao painel que contém a marca. */
+.dashboard-container.personalizado {
+  color: var(--tema-titulo);
+  background:
+    radial-gradient(ellipse at top left, var(--tema-halo), transparent 65%),
+    radial-gradient(ellipse at bottom right, var(--tema-brilho), transparent 68%),
+    var(--tema-fundo);
+}
+
+.personalizado .dashboard-subtitle, .personalizado .card p { color: var(--tema-texto); }
+.personalizado .card h2 { color: var(--tema-titulo); }
+.personalizado .card-icon { color: var(--tema-acao); }
+.personalizado .card, .personalizado .card-marca {
+  color: var(--tema-titulo);
+  background: linear-gradient(145deg, var(--tema-reflexo), var(--tema-card) 68%);
+  border: 1px solid var(--tema-borda);
+  border-top-width: 4px;
+  box-shadow: 0 14px 36px var(--tema-halo);
+}
+.personalizado .card::before { display: none; }
+.personalizado .card:hover {
+  border-color: var(--tema-realce);
+  box-shadow: 0 22px 48px var(--tema-brilho);
+}
+.personalizado .btn-acessar, .personalizado .btn-instalar-pwa {
+  background: linear-gradient(115deg, var(--tema-acao), var(--tema-realce)) !important;
+  color: var(--tema-rotulo);
+  border-color: var(--tema-borda);
+  box-shadow: 0 6px 18px var(--tema-halo);
+}
+.personalizado .btn-acessar {
+  padding: 12px 20px;
+  border-radius: 14px;
+  min-height: 44px;
+}
+.personalizado .btn-instalar-texto small { color: inherit; }
+.personalizado .card:hover .btn-acessar, .personalizado .btn-instalar-pwa:hover {
+  background: var(--tema-realce) !important;
+}
+.personalizado :focus-visible { outline: 3px solid var(--tema-acao); outline-offset: 3px; }

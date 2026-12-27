@@ -1,0 +1,14 @@
+.gx-assistant { position:fixed; z-index:1000; right:clamp(12px,3vw,36px); bottom:20px; text-align:left; color:var(--tema-titulo,#eef6ff); font: 15px/1.5 system-ui,sans-serif; }
+.gx-assistant section { display:flex; flex-direction:column; width:min(392px,calc(100vw - 28px)); height:min(540px,calc(100dvh - 48px)); background:var(--tema-card,#172338); backdrop-filter:blur(24px); border:1px solid var(--tema-borda,#43556a); border-radius:22px; box-shadow:0 18px 60px #0005; overflow:hidden; }
+.gx-assistant button { width:auto; margin:0; border:0; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+.gx-assistant .gx-launch,.gx-assistant form button { background:var(--tema-acao,#67e8f9); color:#071525; font-weight:700; padding:14px 20px; border-radius:32px; box-shadow:0 6px 24px #0003; }
+.gx-assistant header,.gx-assistant form { display:flex; align-items:center; justify-content:space-between; padding:12px 18px; gap:8px; background:transparent; }
+.gx-assistant header button,.gx-assistant form button { font-size:24px; padding:2px 12px; }
+.gx-assistant small { padding:0 18px 12px; color:var(--tema-texto,#bdd0df); }
+.gx-thread { flex:1; overflow:auto; padding:8px 18px; background:#0001; }
+.gx-thread p { margin:10px 0; white-space:pre-wrap; overflow-wrap:anywhere; color:inherit; }
+.gx-thread button,.gx-question { text-align:left; display:block; border:1px solid var(--tema-borda,#45647d); border-radius:15px; padding:9px 12px; margin:8px 0; }
+.gx-thread button:hover,.gx-question { background:var(--tema-halo,#3781b844); }
+.gx-assistant form input { flex:1; min-width:0; font:inherit; background:transparent; border:0; color:inherit; padding:8px; }
+.gx-assistant form input::placeholder { color:var(--tema-texto,#bdd0df); }
+.gx-assistant button:disabled { opacity:.55; cursor:default; }

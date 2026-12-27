@@ -1,0 +1,85 @@
+.marca-gestex {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+}
+
+.marca-gestex img {
+  width: 36px;
+}
+
+.card-marca {
+  margin-top: 32px;
+  /* 460px de imagem, mais 10px de respiro e 1px de borda de cada lado. */
+  max-width: min(100%, 482px);
+  padding: 10px;
+}
+
+.personalizado .card-marca {
+  border-top-color: var(--tema-acao);
+}
+
+.marca-cliente {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  max-height: clamp(150px, 25vw, 230px);
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+.editar-marca, .editor-marca button, .editor-marca select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--tema-card, #202c48);
+  border: 1px solid var(--tema-borda, #526299);
+  border-radius: 12px;
+  color: var(--tema-titulo, #fff);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editar-marca {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.editor-marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 16px auto 20px;
+  padding: 12px;
+  border: 1px solid var(--tema-borda, #465486);
+  border-radius: 22px;
+  background: var(--tema-card, #101a30);
+  text-align: center;
+}
+
+.editor-marca strong { padding: 0 8px; }
+.editor-marca p { width: 100%; font-size: .92rem; }
+.editor-marca [role="alert"] { font-weight: bold; }
+.editor-marca .salvar-marca {
+  background: var(--tema-acao, #4f46e5);
+  color: var(--tema-rotulo, white);
+}
+.editor-marca button:disabled { opacity: .55; cursor: default; }
+.editar-marca:hover, .editor-marca button:enabled:hover { border-color: currentColor; }
+@media (max-width: 768px) {
+  .editor-marca { margin-top: 30px; }
+}

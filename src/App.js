@@ -1,6 +1,8 @@
+import Assistente from './components/Assistente';
 import React, { useEffect, useState } from 'react';
 import './App.css';
-import logo from './assets/logo.png';
+import PersonalizarLogo from './components/PersonalizarLogo';
+import { chaveLogo } from './services/logoService';
 import AgendaPrincipal from './components/AgendaPrincipal';
 import Login from './Login';
 import Tutoriais from './components/Tutoriais';
@@ -170,9 +172,8 @@ function App() {
   }
 
   return (
-    <div className="dashboard-container">
-      <img src={logo} alt="Logo GesteX" className="logo-topo" />
-      <h1 className="dashboard-title">GesteX</h1>
+    <PersonalizarLogo key={chaveLogo(usuario)} chave={chaveLogo(usuario)}>
+      <Assistente usuario={usuario} />
       <p className="dashboard-subtitle">Sistema Integrado de Gestão Empresarial</p>
 
       {!pwaInstalado && eventoInstalacao && (
@@ -192,7 +193,7 @@ function App() {
             <div
               key={sistema.nome}
               className="card"
-              style={{ borderTopColor: sistema.cor, cursor: 'pointer' }}
+              style={{ borderTopColor: `var(--tema-acao, ${sistema.cor})`, cursor: 'pointer' }}
               onClick={() => abrirJanela(sistema.url)}
             >
               <div className="card-icon">
@@ -210,7 +211,7 @@ function App() {
         {/* CARD AGENDA DE EVENTOS */}
         <div
           className="card"
-          style={{ borderTopColor: '#6c757d', cursor: 'pointer' }}
+          style={{ borderTopColor: 'var(--tema-acao, #6c757d)', cursor: 'pointer' }}
           onClick={() => setPaginaAtual('agenda')}
         >
           <div className="card-icon">
@@ -226,7 +227,7 @@ function App() {
         {/* CARD TUTORIAIS */}
         <div
           className="card"
-          style={{ borderTopColor: '#f472b6', cursor: 'pointer' }}
+          style={{ borderTopColor: 'var(--tema-acao, #f472b6)', cursor: 'pointer' }}
           onClick={() => setPaginaAtual('tutoriais')}
         >
           <div className="card-icon" style={{ fontSize: '46px' }}>
@@ -247,14 +248,14 @@ function App() {
           marginTop: '36px',
           background: 'transparent',
           border: 'none',
-          color: '#94a3b8',
+          color: 'var(--tema-texto, #94a3b8)',
           cursor: 'pointer',
           fontSize: '0.9rem'
         }}
       >
         Sair
       </button>
-    </div>
+    </PersonalizarLogo>
   );
 }
 

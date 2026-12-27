@@ -1,4 +1,4 @@
-const AUTH_URL =
+const AUTH_URL = process.env.REACT_APP_LOCAL_CHAT === 'true' ? '' :
   window.location.hostname === 'localhost' ||
   window.location.hostname === '127.0.0.1'
     ? 'http://localhost:8087'
