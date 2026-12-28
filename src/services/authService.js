@@ -47,21 +47,28 @@ export async function cadastrar(dados) {
   );
 
   if (!response.ok) {
-    let mensagem =
-      'Não foi possível criar a conta';
-
+    const texto = await response.text();
+    let detalhe = texto;
     try {
-      const erro = await response.json();
-
-      mensagem =
-        erro.message ||
-        erro.mensagem ||
-        mensagem;
+      const erro = JSON.parse(texto);
+      detalhe = typeof erro === 'string' ? erro :
+        [erro?.message, erro?.mensagem, erro?.error, erro?.detail,
+          erro?.errors?.[0]?.defaultMessage].filter(Boolean).join(' ');
     } catch {
-      // mantém a mensagem padrão
+      // O cadastro também pode retornar texto simples.
     }
 
-    throw new Error(mensagem);
+    if (response.status === 409 ||
+        (/e-?mail/i.test(detalhe) && /já|cadastrad|existe|exists|em uso|duplic|already|taken/i.test(detalhe))) {
+      throw new Error('Este e-mail já está cadastrado. Use outro e-mail ou entre na sua conta.');
+    }
+    if (response.status === 400 || response.status === 422) {
+      if (/e-?mail/i.test(detalhe)) {
+        throw new Error('Verifique se o e-mail informado é válido.');
+      }
+      throw new Error('Confira os dados do cadastro e tente novamente.');
+    }
+    throw new Error('Não foi possível criar a conta agora. Tente novamente em alguns minutos.');
   }
 
   return response.json();

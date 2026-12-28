@@ -4,6 +4,8 @@ import './Login.css';
 import logo from './assets/logo.png';
 import { login, cadastrar } from './services/authService';
 
+const avisoSenha = 'A senha deve conter no mínimo 8 caracteres.';
+
 function Login({ onLogin }) {
   const [modo, setModo] = useState('login');
 
@@ -59,6 +61,11 @@ function Login({ onLogin }) {
 
     setErro('');
 
+    if (senha.length < 8) {
+      setErro(avisoSenha);
+      return;
+    }
+
     if (senha !== confirmarSenha) {
       setErro('As senhas não coincidem');
       return;
@@ -77,7 +84,9 @@ function Login({ onLogin }) {
 
       redirecionarDepoisDoLogin(usuario);
     } catch (error) {
-      setErro(error.message || 'Não foi possível criar a conta');
+      setErro(error instanceof TypeError
+        ? 'Verifique sua conexão e tente novamente.'
+        : error.message || 'Não foi possível criar a conta. Tente novamente.');
     } finally {
       setCarregando(false);
     }
@@ -165,10 +174,15 @@ function Login({ onLogin }) {
               : 'new-password'
           }
           placeholder="Senha"
+          aria-describedby={modo === 'cadastro' ? 'aviso-senha' : undefined}
           value={senha}
           onChange={(event) => setSenha(event.target.value)}
           required
         />
+
+        {modo === 'cadastro' && (
+          <small id="aviso-senha">{avisoSenha}</small>
+        )}
 
         {modo === 'cadastro' && (
           <input
@@ -185,7 +199,7 @@ function Login({ onLogin }) {
         )}
 
         {erro && (
-          <div className="login-erro">
+          <div className="login-erro" role="alert">
             {erro}
           </div>
         )}

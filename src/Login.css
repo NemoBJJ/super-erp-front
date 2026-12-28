@@ -50,6 +50,11 @@
   backdrop-filter: blur(16px);
 }
 
+.login-card #aviso-senha {
+  margin-top: -9px;
+  color: #cbd5e1;
+}
+
 /* LOGO */
 
 .login-logo {
